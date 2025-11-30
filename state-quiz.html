@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>State-wise Constitution Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    const stateQuestions = {
+      "Karnataka": {
+        q: "Which city in Karnataka is known as the 'Seat of the High Court' under the Constitution?",
+        options: ["Mysuru", "Dharwad", "Bengaluru"],
+        correct: 2
+      },
+      "Tamil Nadu": {
+        q: "Which constitutional language from Tamil Nadu is in the Eighth Schedule?",
+        options: ["Sanskrit", "Tamil", "Telugu"],
+        correct: 1
+      },
+      "Maharashtra": {
+        q: "The capital city Mumbai is the seat of which High Court?",
+        options: ["Bombay High Court", "Delhi High Court", "Madras High Court"],
+        correct: 0
+      }
+    };
+
+    function loadQuestion() {
+      const select = document.getElementById("stateSelect");
+      const state = select.value;
+      const area = document.getElementById("stateQuestionArea");
+      if (!state) {
+        area.innerHTML = "<p>Select a state to see a question.</p>";
+        return;
+      }
+      const data = stateQuestions[state];
+      let html = "<p><strong>State:</strong> " + state + "</p>";
+      html += "<p>" + data.q + "</p>";
+      data.options.forEach((opt, idx) => {
+        html += '<label class="game-option"><input type="radio" name="stateQ" value="'+idx+'"> '+opt+'</label>';
+      });
+      html += '<br><button class="btn-primary" onclick="checkStateAnswer()">Check Answer</button>';
+      area.innerHTML = html;
+    }
+
+    function checkStateAnswer() {
+      const select = document.getElementById("stateSelect");
+      const state = select.value;
+      const data = stateQuestions[state];
+      const chosen = document.querySelector('input[name="stateQ"]:checked');
+      if (!chosen) {
+        alert("Please select an option.");
+        return;
+      }
+      if (parseInt(chosen.value, 10) === data.correct) {
+        alert("Correct! ✅");
+      } else {
+        alert("Incorrect ❌\nCorrect answer: " + data.options[data.correct]);
+      }
+    }
+  </script>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>State-wise Constitution Quiz</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="game-card">
+    <p>Select an Indian state to get a question linked with constitutional or judicial facts.</p>
+    <select id="stateSelect" onchange="loadQuestion()">
+      <option value="">-- Choose State --</option>
+      <option>Karnataka</option>
+      <option>Tamil Nadu</option>
+      <option>Maharashtra</option>
+    </select>
+
+    <div id="stateQuestionArea" style="margin-top:15px;">
+      <p>Select a state to see a question.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

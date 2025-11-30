@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Educator Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Educator – Constitution Classroom</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="educator.html">Educator Home</a>
+    <a href="dashboard.html">Citizen View</a>
+  </nav>
+</header>
+
+<main class="main">
+  <!-- profile -->
+  <section>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <span id="profileAvatarLetter">E</span>
+      </div>
+      <div>
+        <div id="profileName" style="font-weight:700;">Educator</div>
+        <div id="profileRole" style="font-size:13px;opacity:0.8;">Educator</div>
+        <div style="font-size:12px;margin-top:4px;">Use this area to plan lessons and quizzes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- create lesson -->
+  <section>
+    <h2>Create Lesson (Demo)</h2>
+    <div class="card">
+      <p style="font-size:13px;">Fill this form to “create” a lesson (stored locally only for demo).</p>
+      <form id="lessonForm" style="margin-top:10px;">
+        <label>Lesson Title</label>
+        <input id="lessonTitle" required>
+
+        <label style="margin-top:8px;">Lesson Type</label>
+        <select id="lessonType">
+          <option>Fundamental Rights</option>
+          <option>Fundamental Duties</option>
+          <option>Constitution Framework</option>
+        </select>
+
+        <label style="margin-top:8px;">Key Points</label>
+        <textarea id="lessonPoints" rows="3" style="width:100%;"></textarea>
+
+        <button class="btn-primary" type="submit" style="margin-top:10px;">Save Lesson (Demo)</button>
+      </form>
+
+      <p id="lessonStatus" style="font-size:13px;margin-top:8px;"></p>
+    </div>
+  </section>
+
+  <!-- saved lessons (local) -->
+  <section>
+    <h2>Saved Lessons (Browser only)</h2>
+    <div class="card">
+      <ul id="lessonList" style="font-size:14px;"></ul>
+    </div>
+  </section>
+
+  <!-- quick links -->
+  <section>
+    <h2>Educator Quick Links</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Preview Student Dashboard</h3>
+        <p>See what citizens will see while learning.</p>
+        <a class="btn-primary" href="dashboard.html">Open Citizen View</a>
+      </div>
+      <div class="card">
+        <h3>Run Quiz in Class</h3>
+        <p>Open the quiz page and ask students to answer.</p>
+        <a class="btn-primary" href="quiz.html">Open Quiz</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function loadLessons() {
+    const listEl = document.getElementById("lessonList");
+    const raw = localStorage.getItem("lessonsData") || "[]";
+    const lessons = JSON.parse(raw);
+    listEl.innerHTML = "";
+    lessons.forEach((l, idx) => {
+      const li = document.createElement("li");
+      li.textContent = (idx + 1) + ". " + l.title + " (" + l.type + ")";
+      listEl.appendChild(li);
+    });
+    if (!lessons.length) {
+      listEl.innerHTML = "<li>No lessons saved yet. Use the form above.</li>";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("lessonForm");
+    const status = document.getElementById("lessonStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("lessonTitle").value.trim();
+      const type = document.getElementById("lessonType").value;
+      const points = document.getElementById("lessonPoints").value.trim();
+
+      if (!title) {
+        alert("Please enter a title.");
+        return;
+      }
+
+      const raw = localStorage.getItem("lessonsData") || "[]";
+      const lessons = JSON.parse(raw);
+      lessons.push({ title, type, points });
+      localStorage.setItem("lessonsData", JSON.stringify(lessons));
+
+      status.textContent = "Lesson saved locally (for demo).";
+      form.reset();
+      loadLessons();
+    });
+
+    loadLessons();
+  });
+</script>
+</body>
+</html>

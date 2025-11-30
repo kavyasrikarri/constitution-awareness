@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Constitution Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function checkQuiz() {
+      const questions = ["q1", "q2", "q3", "q4", "q5"];
+      let score = 0;
+
+      questions.forEach(name => {
+        const selected = document.querySelector('input[name="'+name+'"]:checked');
+        if (selected && selected.value === "correct") {
+          score++;
+        }
+      });
+
+      let attempts = parseInt(localStorage.getItem("quizAttempts") || "0", 10);
+      attempts++;
+      localStorage.setItem("quizAttempts", attempts.toString());
+
+      const last = parseInt(localStorage.getItem("lastQuizScore") || "0", 10);
+      localStorage.setItem("lastQuizScore", score.toString());
+
+      const best = parseInt(localStorage.getItem("bestQuizScore") || "0", 10);
+      if (score > best) {
+        localStorage.setItem("bestQuizScore", score.toString());
+      }
+
+      let msg = "Your score: " + score + "/5\n\n";
+      if (score === 5) {
+        msg += "Excellent! You really know the Constitution 🎉";
+      } else if (score >= 3) {
+        msg += "Good job! Revise once more and try for full marks 💪";
+      } else {
+        msg += "Keep learning. Revisit modules and try again 📚";
+      }
+
+      alert(msg);
+      window.location.href = "dashboard.html";
+    }
+  </script>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Quiz – Indian Constitution</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="card">
+    <p><strong>1. Which Article guarantees equality before law?</strong></p>
+    <label><input type="radio" name="q1" value="wrong"> Article 19</label><br>
+    <label><input type="radio" name="q1" value="wrong"> Article 21</label><br>
+    <label><input type="radio" name="q1" value="correct"> Article 14</label>
+  </div>
+
+  <div class="card">
+    <p><strong>2. The Right to Constitutional Remedies is given under:</strong></p>
+    <label><input type="radio" name="q2" value="wrong"> Article 370</label><br>
+    <label><input type="radio" name="q2" value="correct"> Article 32</label><br>
+    <label><input type="radio" name="q2" value="wrong"> Article 51A</label>
+  </div>
+
+  <div class="card">
+    <p><strong>3. Which of the following is a Fundamental Duty?</strong></p>
+    <label><input type="radio" name="q3" value="wrong"> To form a political party</label><br>
+    <label><input type="radio" name="q3" value="correct"> To protect public property</label><br>
+    <label><input type="radio" name="q3" value="wrong"> To demand any job from the government</label>
+  </div>
+
+  <div class="card">
+    <p><strong>4. The Preamble declares India to be:</strong></p>
+    <label><input type="radio" name="q4" value="correct"> Sovereign, Socialist, Secular, Democratic Republic</label><br>
+    <label><input type="radio" name="q4" value="wrong"> Absolute Monarchy</label><br>
+    <label><input type="radio" name="q4" value="wrong"> Military State</label>
+  </div>
+
+  <div class="card">
+    <p><strong>5. Which organ of the State interprets the Constitution?</strong></p>
+    <label><input type="radio" name="q5" value="wrong"> Legislature</label><br>
+    <label><input type="radio" name="q5" value="wrong"> Executive</label><br>
+    <label><input type="radio" name="q5" value="correct"> Judiciary</label>
+  </div>
+
+  <button class="btn-primary" onclick="checkQuiz()">Submit Quiz</button>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

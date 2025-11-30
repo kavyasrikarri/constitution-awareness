@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Admin – Constitution Platform</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="admin.html">Admin Home</a>
+    <a href="dashboard.html">Citizen View</a>
+  </nav>
+</header>
+
+<main class="main">
+  <!-- profile bar -->
+  <section>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <span id="profileAvatarLetter">A</span>
+      </div>
+      <div>
+        <div id="profileName" style="font-weight:700;">Admin</div>
+        <div id="profileRole" style="font-size:13px;opacity:0.8;">Admin</div>
+        <div style="font-size:12px;margin-top:4px;">You can manage content and monitor learning activity.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- quick cards -->
+  <section>
+    <h2>Admin Tools</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Manage Lessons</h3>
+        <p>Review and update static content for rights, duties and framework modules.</p>
+        <p style="font-size:12px;opacity:0.8;">(In this project version, this is conceptual only – no real database.)</p>
+      </div>
+      <div class="card">
+        <h3>Quiz Settings</h3>
+        <p>Decide which quiz should be active and how many questions to ask learners.</p>
+      </div>
+      <div class="card">
+        <h3>Reports Overview</h3>
+        <p>See how many times quizzes were played and best score across all users (local).</p>
+        <p id="adminStats" style="margin-top:6px;font-size:13px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- basic report -->
+  <section>
+    <h2>Basic Usage Summary</h2>
+    <div class="card">
+      <p id="adminSummary">Loading...</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const attempts = parseInt(localStorage.getItem("quizAttempts") || "0", 10);
+    const best = parseInt(localStorage.getItem("bestQuizScore") || "0", 10);
+
+    const stats = "Total quiz attempts (this browser): " + attempts + ", best score: " + best + "/5.";
+    const adminStats = document.getElementById("adminStats");
+    if (adminStats) adminStats.textContent = stats;
+
+    const summary = document.getElementById("adminSummary");
+    if (summary) {
+      summary.textContent =
+        "In a real system, this page would show charts and detailed reports. " +
+        "For this project, we summarise basic data using browser storage: " + stats;
+    }
+  });
+</script>
+</body>
+</html>

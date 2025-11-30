@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fun Constitution Game</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+
+.game-area{
+  max-width:480px;
+  margin:30px auto;
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+.options button{
+  width:100%;
+  margin-top:8px;
+}
+
+.score-box{
+  background:#e8f1ff;
+  padding:10px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.correct{background:#22c55e!important;}
+.wrong{background:#ef4444!important;}
+
+</style>
+</head>
+<body>
+
+<header style="text-align:center;">
+  <h1>🎮 Constitution Game</h1>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<div class="game-area">
+
+  <div class="score-box">
+    Score: <span id="score">0</span>
+  </div>
+
+  <h3 id="question">Loading...</h3>
+
+  <div class="options">
+    <button class="btn-primary" onclick="answer(0)">Option 1</button>
+    <button class="btn-primary" onclick="answer(1)">Option 2</button>
+    <button class="btn-primary" onclick="answer(2)">Option 3</button>
+  </div>
+
+  <p style="margin-top:10px;" id="feedback"></p>
+
+  <button class="btn-primary" style="margin-top:15px;" onclick="nextQuestion()">Next Question</button>
+
+</div>
+
+<script>
+
+const data=[
+{
+  q:"Which Article gives Right to Equality?",
+  opt:["Article 14","Article 19","Article 21"],
+  ans:0
+},
+{
+  q:"How many Fundamental Duties exist?",
+  opt:["5","11","21"],
+  ans:1
+},
+{
+  q:"Which Article allows PIL?",
+  opt:["Article 19","Article 21","Article 32"],
+  ans:2
+},
+{
+  q:"Supreme Court is protector of?",
+  opt:["Fundamental Rights","Directive Principles","Taxes"],
+  ans:0
+}
+];
+
+let current=0;
+let score=0;
+
+const q=document.getElementById("question");
+const buttons=document.querySelectorAll(".options button");
+const msg=document.getElementById("feedback");
+const sc=document.getElementById("score");
+
+function load(){
+  q.textContent=data[current].q;
+  buttons.forEach((btn,i)=>{
+    btn.textContent=data[current].opt[i];
+    btn.classList.remove("correct","wrong");
+  });
+  msg.textContent="";
+}
+
+function answer(i){
+  if(i === data[current].ans){
+      buttons[i].classList.add("correct");
+      msg.textContent="✅ Correct!";
+      score++;
+      sc.textContent=score;
+  } else {
+      buttons[i].classList.add("wrong");
+      buttons[data[current].ans].classList.add("correct");
+      msg.textContent="❌ Wrong!";
+  }
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= data.length){
+    alert("Game finished!\nYour Score: "+score+"/"+data.length);
+    window.location.href="dashboard.html";
+  }
+  else{
+    load();
+  }
+}
+
+load();
+
+</script>
+
+</body>
+</html>

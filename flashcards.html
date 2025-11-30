@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flashcards - Fun Learning</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .flash-wrapper{
+    max-width: 520px;
+    margin: 30px auto;
+    perspective: 1200px;
+  }
+
+  .flash-big-card{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 18px rgba(0,0,0,0.15);
+    min-height:260px;
+    padding:20px;
+    text-align:center;
+    transition:transform 0.5s;
+    transform-style:preserve-3d;
+    cursor:pointer;
+  }
+
+  .flash-big-card.flip{
+    transform: rotateY(180deg);
+  }
+
+  .flash-face{
+    position:absolute;
+    width:100%;
+    backface-visibility:hidden;
+  }
+
+  .flash-back{
+    transform: rotateY(180deg);
+  }
+
+  .flash-big-card img{
+    width:100%;
+    max-height:140px;
+    border-radius:12px;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+
+  .flash-buttons{
+    text-align:center;
+    margin-top:15px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+<h1 style="text-align:center;padding:10px;">🃏 Flashcards – Visual Constitution Learning</h1>
+<nav style="text-align:center;">
+  <a href="dashboard.html">Dashboard</a>
+</nav>
+</header>
+
+<div class="flash-wrapper">
+
+  <div id="cardBox" class="flash-big-card">
+    
+    <div class="flash-face" id="front">
+      <img id="imgFront">
+      <h3 id="question">Question</h3>
+      <p>👉 Click card to flip</p>
+    </div>
+
+    <div class="flash-face flash-back" id="back">
+      <h2 id="answer">Answer</h2>
+      <p style="margin-top:10px;">✅ Remember this!</p>
+    </div>
+
+  </div>
+
+  <div class="flash-buttons">
+      <button class="btn-primary" onclick="nextCard()">Next</button>
+      <button class="btn-primary" onclick="shuffleCards()">Shuffle</button>
+  </div>
+
+</div>
+
+<script>
+
+const cards=[
+{q:"What does the Preamble start with?",
+a:"WE, THE PEOPLE OF INDIA",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Indian_Preamble_calligraphy.jpg/640px-Indian_Preamble_calligraphy.jpg"},
+
+{q:"Which article gives Right to Equality?",
+a:"Article 14",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Indian_Supreme_Court.jpg/640px-Indian_Supreme_Court.jpg"},
+
+{q:"Which right protects personal freedom?",
+a:"Article 21",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Indian_courtroom.jpg/640px-Indian_courtroom.jpg"},
+
+{q:"How many Fundamental Duties exist?",
+a:"11 Duties",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Indian_flag_on_Rajpath.jpg/640px-Indian_flag_on_Rajpath.jpg"},
+
+{q:"Which Article allows PIL?",
+a:"Article 32",
+img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Supreme_Court_of_India_building.jpg/640px-Supreme_Court_of_India_building.jpg"}
+];
+
+let index=0;
+
+const card=document.getElementById("cardBox");
+const q=document.getElementById("question");
+const a=document.getElementById("answer");
+const img=document.getElementById("imgFront");
+
+function display(){
+  q.textContent=cards[index].q;
+  a.textContent=cards[index].a;
+  img.src=cards[index].img;
+  card.classList.remove("flip");
+}
+
+card.onclick=()=>{
+  card.classList.toggle("flip");
+}
+
+function nextCard(){
+  index=(index+1)%cards.length;
+  display();
+}
+
+function shuffleCards(){
+  cards.sort(()=>Math.random()-0.5);
+  index=0;
+  display();
+}
+
+display();
+
+</script>
+
+</body>
+</html>

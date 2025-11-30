@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate of Achievement</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Certificate Generator</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="cert-container">
+    <div class="cert-title">Certificate of Achievement</div>
+    <p>This is proudly presented to</p>
+    <div class="cert-name" id="certName">Learner</div>
+    <p>for actively participating in the</p>
+    <h3>“Indian Constitution Awareness Program”</h3>
+    <p>and scoring <span id="certScore">0/5</span> in the knowledge quiz.</p>
+
+    <div class="cert-footer">
+      <div>Signature<br>Coordinator</div>
+      <div>Date: <span id="certDate"></span></div>
+    </div>
+
+    <button class="btn-primary" onclick="window.print()" style="margin-top:20px;">
+      Print / Save as PDF
+    </button>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const name = localStorage.getItem("currentUserName") || "Learner";
+    const best = localStorage.getItem("bestQuizScore") || "0";
+
+    document.getElementById("certName").textContent = name;
+    document.getElementById("certScore").textContent = best + "/5";
+
+    const today = new Date();
+    const dateStr =
+      today.getDate().toString().padStart(2, "0") + "-" +
+      (today.getMonth() + 1).toString().padStart(2, "0") + "-" +
+      today.getFullYear();
+    document.getElementById("certDate").textContent = dateStr;
+  });
+</script>
+</body>
+</html>

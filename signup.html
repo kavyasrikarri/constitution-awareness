@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup - Constitution Awareness</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .auth-info {
+      flex: 1 1 260px;
+      min-width: 260px;
+    }
+    .auth-form-card {
+      flex: 1 1 320px;
+      max-width: 420px;
+    }
+    .auth-form-card label {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .auth-form-card input,
+    .auth-form-card select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid #cbd5f5;
+      outline: none;
+    }
+    .auth-form-card input:focus,
+    .auth-form-card select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,.25);
+    }
+    .rule {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .valid { color: green; }
+    .invalid { color: red; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Signup – Constitution Awareness</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="auth-layout">
+    <!-- Left info panel -->
+    <div class="auth-info">
+      <div class="card">
+        <h2>Create your learning account</h2>
+        <p style="font-size:14px;margin-top:8px;">
+          With one account you can:
+        </p>
+        <ul style="font-size:13px;margin-top:8px;line-height:1.6;">
+          <li>Track quiz progress and best scores</li>
+          <li>Unlock certificates of achievement</li>
+          <li>Play games & use flashcards for revision</li>
+          <li>Switch roles: Citizen, Educator, Admin, Legal Expert</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right form card -->
+    <div class="auth-form-card">
+      <div class="card">
+        <h2>Signup</h2>
+        <p style="font-size:13px;margin-top:4px;">Use a strong password to keep your account safe.</p>
+
+        <form onsubmit="saveUser(event)" style="margin-top:10px;">
+          <label for="name">Full Name</label>
+          <input id="name" required>
+
+          <label for="username">Username</label>
+          <input id="username" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required onkeyup="checkPassword()">
+
+          <div id="length" class="rule invalid">❌ Min 8 characters</div>
+          <div id="upper" class="rule invalid">❌ At least one UPPERCASE letter</div>
+          <div id="lower" class="rule invalid">❌ At least one lowercase letter</div>
+          <div id="number" class="rule invalid">❌ At least one number</div>
+          <div id="special" class="rule invalid">❌ At least one special character (@#$!%_*)</div>
+
+          <button id="submitBtn" class="btn-primary" type="submit" style="margin-top:14px;" disabled>
+            Create Account
+          </button>
+
+          <p style="font-size:12px;margin-top:10px;">
+            Already have an account?
+            <a href="login.html">Login here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function checkPassword() {
+    const pass = document.getElementById("password").value;
+
+    const rules = {
+      length: pass.length >= 8,
+      upper: /[A-Z]/.test(pass),
+      lower: /[a-z]/.test(pass),
+      number: /\d/.test(pass),
+      special: /[@#$!%_*]/.test(pass)
+    };
+
+    for (const r in rules) {
+      const el = document.getElementById(r);
+      const text = el.textContent.slice(2); // remove first 2 chars (emoji + space)
+      el.textContent = (rules[r] ? "✅ " : "❌ ") + text;
+      el.className = "rule " + (rules[r] ? "valid" : "invalid");
+    }
+
+    document.getElementById("submitBtn").disabled =
+      !Object.values(rules).every(ok => ok);
+  }
+
+  function saveUser(e) {
+    e.preventDefault();
+
+    const user = {
+      name: document.getElementById("name").value.trim(),
+      username: document.getElementById("username").value.trim(),
+      password: btoa(document.getElementById("password").value)
+    };
+
+    localStorage.setItem("userData", JSON.stringify(user));
+    alert("✅ Account created successfully!");
+    window.location.href = "login.html";
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Constitution Awareness</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .auth-info {
+      flex: 1 1 260px;
+      min-width: 260px;
+    }
+    .auth-form-card {
+      flex: 1 1 320px;
+      max-width: 420px;
+    }
+    .auth-form-card label {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .auth-form-card input,
+    .auth-form-card select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid #cbd5f5;
+      outline: none;
+    }
+    .auth-form-card input:focus,
+    .auth-form-card select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,.25);
+    }
+    #error {
+      font-size: 12px;
+      color: red;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Login – Constitution Awareness</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="auth-layout">
+    <!-- Left info -->
+    <div class="auth-info">
+      <div class="card">
+        <h2>Welcome back!</h2>
+        <p style="font-size:14px;margin-top:8px;">
+          Login to continue your Constitution learning journey.
+        </p>
+        <ul style="font-size:13px;margin-top:8px;line-height:1.6;">
+          <li>Resume quizzes and track your progress</li>
+          <li>Access games, flashcards and certificates</li>
+          <li>Switch between Citizen, Educator, Admin, Legal Expert views</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="auth-form-card">
+      <div class="card">
+        <h2>Login</h2>
+        <p style="font-size:13px;margin-top:4px;">Enter the same username and password you used during signup.</p>
+
+        <form onsubmit="authLogin(event)" style="margin-top:10px;">
+          <label for="username">Username</label>
+          <input id="username" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+
+          <label for="role">Select Role</label>
+          <select id="role">
+            <option>Citizen</option>
+            <option>Educator</option>
+            <option>Admin</option>
+            <option>Legal Expert</option>
+          </select>
+
+          <p id="error"></p>
+
+          <button class="btn-primary" type="submit" style="margin-top:14px;">
+            Login
+          </button>
+
+          <p style="font-size:12px;margin-top:10px;">
+            New user?
+            <a href="signup.html">Create an account</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function authLogin(e) {
+    e.preventDefault();
+
+    const u = document.getElementById("username").value.trim();
+    const p = btoa(document.getElementById("password").value);
+    const role = document.getElementById("role").value;
+    const errorEl = document.getElementById("error");
+
+    const dataRaw = localStorage.getItem("userData");
+    if (!dataRaw) {
+      errorEl.textContent = "❌ No account found. Please signup first.";
+      return;
+    }
+
+    const data = JSON.parse(dataRaw);
+
+    if (u !== data.username || p !== data.password) {
+      errorEl.textContent = "❌ Invalid username or password.";
+      return;
+    }
+
+    // save active user + role
+    localStorage.setItem("currentUserName", data.name);
+    localStorage.setItem("currentUserRole", role);
+
+    // redirect by role
+    let page = "dashboard.html";
+    if (role === "Educator") page = "educator.html";
+    else if (role === "Admin") page = "admin.html";
+    else if (role === "Legal Expert") page = "expert.html";
+
+    window.location.href = page;
+  }
+</script>
+</body>
+</html>

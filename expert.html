@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Legal Expert Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>Legal Expert – Ask & Answer</h1>
+    <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="expert.html">Expert Home</a>
+    <a href="dashboard.html">Citizen View</a>
+  </nav>
+</header>
+
+<main class="main">
+  <!-- profile -->
+  <section>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <span id="profileAvatarLetter">L</span>
+      </div>
+      <div>
+        <div id="profileName" style="font-weight:700;">Legal Expert</div>
+        <div id="profileRole" style="font-size:13px;opacity:0.8;">Legal Expert</div>
+        <div style="font-size:12px;margin-top:4px;">Answer citizen questions and share case insights.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- questions list (static + add) -->
+  <section>
+    <h2>Questions from Citizens</h2>
+    <div class="card">
+      <ul id="questionList" style="font-size:14px;">
+        <li>What is Public Interest Litigation (PIL)?</li>
+        <li>What is the difference between Fundamental Rights and Directive Principles?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Add a New Question & Answer (Demo)</h2>
+    <div class="card">
+      <form id="qaForm">
+        <label>Citizen Question</label>
+        <input id="qText" required>
+
+        <label style="margin-top:8px;">Your Short Answer</label>
+        <textarea id="aText" rows="3" style="width:100%;"></textarea>
+
+        <button class="btn-primary" type="submit" style="margin-top:10px;">Save Q&A (Demo)</button>
+      </form>
+      <p id="qaStatus" style="font-size:13px;margin-top:8px;"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent Answers</h2>
+    <div class="card">
+      <ul id="answerList" style="font-size:14px;"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function loadQA() {
+    const raw = localStorage.getItem("qaData") || "[]";
+    const data = JSON.parse(raw);
+    const ansList = document.getElementById("answerList");
+    ansList.innerHTML = "";
+    data.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.textContent = (idx + 1) + ". Q: " + item.q + " | A: " + item.a;
+      ansList.appendChild(li);
+    });
+    if (!data.length) {
+      ansList.innerHTML = "<li>No saved answers yet. Add one using the form above.</li>";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("qaForm");
+    const status = document.getElementById("qaStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("qText").value.trim();
+      const a = document.getElementById("aText").value.trim();
+      if (!q) {
+        alert("Please enter a question.");
+        return;
+      }
+      const raw = localStorage.getItem("qaData") || "[]";
+      const data = JSON.parse(raw);
+      data.push({ q, a });
+      localStorage.setItem("qaData", JSON.stringify(data));
+      status.textContent = "Q&A saved locally (for demo).";
+      form.reset();
+      loadQA();
+    });
+
+    loadQA();
+  });
+</script>
+</body>
+</html>

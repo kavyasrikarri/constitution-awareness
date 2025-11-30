@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Constitution Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <h1>🇮🇳 Indian Constitution Learning Hub</h1>
+    <div>
+      <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+      <button class="theme-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Welcome to your Constitution Learning Space</h2>
+    <p>Learn rights, duties, articles and more with quizzes, games, videos and flashcards.</p>
+    <a href="quiz.html" class="btn-primary">Play Today’s Quiz</a>
+  </section>
+
+  <!-- PROFILE -->
+  <section>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <span id="profileAvatarLetter">C</span>
+      </div>
+      <div>
+        <div id="profileName" style="font-weight:700;font-size:15px;">Learner</div>
+        <div id="profileRole" style="font-size:13px;opacity:.85;">Citizen</div>
+        <small>Keep your streak by practising a little every day!</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="progress-box">
+    <h3>Your Learning Progress</h3>
+    <small>(Based on quizzes attempted on this device)</small>
+    <div class="bar">
+      <div class="fill"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section>
+    <h2>Learning Stats</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="statQuizzes">0</div>
+        <div class="stat-label">Quizzes Played</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statQuestions">0</div>
+        <div class="stat-label">Questions Practised</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statAccuracy">0%</div>
+        <div class="stat-label">Best Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statLastScore">0/5</div>
+        <div class="stat-label">Last Quiz Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY MODULES -->
+  <section>
+    <h2>Study Modules</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="badge">Start here</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Parliament_House%2C_New_Delhi.jpg/640px-Parliament_House%2C_New_Delhi.jpg" alt="Parliament of India">
+        <h3>Constitutional Framework</h3>
+        <p>Know the Preamble, parts, schedules and structure of our democracy.</p>
+        <a class="btn-primary" href="framework.html">Open Module</a>
+      </div>
+
+      <div class="card">
+        <span class="badge">Must know</span>
+        <h3>Fundamental Rights</h3>
+        <p>Understand equality, freedom, remedies and protection from exploitation.</p>
+        <a class="btn-primary" href="rights.html">View Rights</a>
+      </div>
+
+      <div class="card">
+        <span class="badge">Be responsible</span>
+        <h3>Fundamental Duties</h3>
+        <p>Learn your responsibilities as a responsible Indian citizen.</p>
+        <a class="btn-primary" href="duties.html">View Duties</a>
+      </div>
+
+      <div class="card">
+        <span class="badge">Challenge mode</span>
+        <h3>Quiz Arena</h3>
+        <p>Test your knowledge with 5 rapid-fire questions.</p>
+        <a class="btn-primary" href="quiz.html">Start Quiz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TOOLS -->
+  <section>
+    <h2>Interactive Tools</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Certificate Generator 🏆</h3>
+        <p>Score well in quizzes and generate a printable certificate with your name.</p>
+        <a class="btn-primary" href="certificate.html">View Certificate</a>
+      </div>
+
+      <div class="card">
+        <h3>State-wise Quiz 🇮🇳</h3>
+        <p>Answer questions related to different states and their constitutional facts.</p>
+        <a class="btn-primary" href="state-quiz.html">Play State Quiz</a>
+      </div>
+
+      <div class="card">
+        <h3>Fun Constitution Game 🎮</h3>
+        <p>Guess the correct article for each right in a fun mini-game.</p>
+        <a class="btn-primary" href="games.html">Open Game</a>
+      </div>
+
+      <div class="card">
+        <h3>Animated Flashcards 🃏</h3>
+        <p>Flip visual cards to memorise important articles and key ideas.</p>
+        <a class="btn-primary" href="flashcards.html">Open Flashcards</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section>
+    <h2>Leaderboard 🥇</h2>
+    <div class="leaderboard">
+      <table>
+        <tr>
+          <th>Rank</th><th>Name</th><th>Best Score (out of 5)</th>
+        </tr>
+        <tr>
+          <td>1</td><td>Ananya</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td>2</td><td>Rahul</td><td>4/5</td>
+        </tr>
+        <tr class="highlight">
+          <td>3</td><td>You</td><td id="leaderYouScore">0/5</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- WATCH & LEARN -->
+  <section>
+    <h2>Watch & Learn 🎥</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Indian Constitution for Beginners</h3>
+        <p>Search YouTube for simple animated videos explaining the basics.</p>
+        <a class="btn-primary" href="https://www.youtube.com/results?search_query=indian+constitution+for+beginners">Open YouTube Search</a>
+      </div>
+      <div class="card">
+        <h3>Fundamental Rights Explained</h3>
+        <p>Video explanations of each right with real-life examples.</p>
+        <a class="btn-primary" href="https://www.youtube.com/results?search_query=fundamental+rights+indian+constitution">Watch Rights Videos</a>
+      </div>
+      <div class="card">
+        <h3>Fundamental Duties & Citizens’ Role</h3>
+        <p>Videos showing how we can follow our constitutional duties.</p>
+        <a class="btn-primary" href="https://www.youtube.com/results?search_query=fundamental+duties+indian+constitution">Watch Duties Videos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI CHALLENGE -->
+  <section>
+    <h2>Today’s Mini Challenge 🧠</h2>
+    <div class="mini-question">
+      <p><strong>Question:</strong> Which Article is called the “heart and soul” of the Constitution?</p>
+      <p>✅ Answer: <strong>Article 32</strong> – Right to Constitutional Remedies.</p>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section>
+    <div class="quote">
+      <h3>Constitution Pledge</h3>
+      <p>“We, the people of India, pledge to uphold justice, liberty, equality and fraternity in our everyday life.”</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Chat assistant widget -->
+<div id="chatWidget">
+  <div id="chatHeader">
+    <span>Ask the Constitution Helper</span>
+    <button style="border:none;background:none;color:white;font-size:16px;cursor:pointer;" onclick="toggleChat(false)">×</button>
+  </div>
+  <div id="chatMessages"></div>
+  <div id="chatInputRow">
+    <input id="chatInput" type="text" placeholder="Ask about rights, duties, articles..." />
+    <button id="chatSendBtn">Send</button>
+  </div>
+</div>
+
+<!-- Floating open button -->
+<button id="chatToggleBtn" onclick="toggleChat(true)">💬 Ask Doubt</button>
+
+<footer>
+  &copy; 2025 Constitution Awareness Platform
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
